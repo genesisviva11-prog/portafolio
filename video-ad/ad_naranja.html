@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anuncio Naranja</title>
+<style>
+:root{--o:#FF5A1F;--o2:#FF7A3D;--k:#0A0A0A;--k2:#141414;--k3:#1E1E1E;--w:#F5F3EF;--g:#8A8780}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--k);overflow:hidden}
+body{font-family:Inter,sans-serif;color:var(--w);-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:1800px;background:radial-gradient(120% 80% at 50% 40%,#16120f 0%,#0a0a0a 55%,#050505 100%)}
+#bg{position:absolute;left:-2000px;top:-2000px;width:5080px;height:5920px;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:90px 90px;transform-origin:0 0}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.scene{position:absolute;width:1080px;height:1920px}
+.abs{position:absolute}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .06em;margin-top:-.14em}
+.m>.mi{display:inline-block;transform-origin:0 0}
+.w{position:relative;display:inline-block}
+.w>.wt{display:inline-block}
+.w>.wb{position:absolute;top:6%;bottom:6%;left:0;width:0;background:var(--o)}
+.h{white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.o{color:var(--o)}
+.tag{display:inline-flex;align-items:center;gap:18px;font-size:26px;color:var(--w)}
+.tag b{background:var(--o);color:var(--k);padding:8px 14px;font-weight:800;letter-spacing:.1em}
+.line{position:absolute;height:8px;background:var(--o);transform-origin:0 50%}
+.phone{position:absolute;width:460px;height:940px;border-radius:64px;background:#050505;border:12px solid #232323;
+  box-shadow:0 0 0 2px #333,0 60px 120px rgba(0,0,0,.7),0 0 120px rgba(255,90,31,.12);overflow:hidden}
+.phone .notch{position:absolute;top:16px;left:50%;width:130px;height:34px;margin-left:-65px;background:#000;border-radius:20px;z-index:5}
+.scr{position:absolute;inset:0;overflow:hidden}
+.chathead{height:150px;background:#151515;display:flex;align-items:flex-end;gap:18px;padding:0 26px 22px;border-bottom:1px solid #222}
+.av{width:62px;height:62px;border-radius:50%;background:var(--o)}
+.bub{position:absolute;left:24px;max-width:340px;padding:18px 24px;background:#202020;border-radius:26px 26px 26px 8px;font-size:30px;font-weight:600;transform-origin:0 100%}
+.bub small{display:block;font-size:18px;color:var(--g);margin-top:6px;font-weight:500}
+.badge{position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:var(--o);color:var(--k);font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--k)}
+.x{display:inline-flex;width:58px;height:58px;border:4px solid var(--o);color:var(--o);align-items:center;justify-content:center;font-weight:900;font-size:34px;margin-right:26px;flex:none}
+.ck{display:inline-flex;width:50px;height:50px;background:var(--o);color:var(--k);align-items:center;justify-content:center;font-weight:900;font-size:30px;margin-right:22px;flex:none}
+.row{display:flex;align-items:center;font-size:42px;font-weight:700;letter-spacing:-.01em}
+.panel{position:absolute;left:60px;width:960px;border:2px solid #2a2a2a;background:linear-gradient(180deg,#121212,#0c0c0c);overflow:hidden}
+.panel .cor{position:absolute;width:40px;height:40px;border-color:var(--o);border-style:solid}
+.card{position:absolute;background:#171717;border-radius:22px;overflow:hidden}
+.prod{position:absolute;width:190px;height:250px;background:#1b1b1b;border-radius:18px;overflow:hidden}
+.prod i{display:block;height:160px}
+.prod p{font-size:20px;padding:10px 14px 0;color:#bbb;font-weight:600}
+.prod b{display:block;font-size:26px;padding:2px 14px;color:var(--w)}
+.inv-row{position:absolute;left:40px;right:40px;height:96px;display:flex;align-items:center;border-bottom:1px solid #252525;font-size:32px;font-weight:600}
+.inv-row .sw{width:56px;height:56px;border-radius:12px;margin-right:24px}
+.inv-row .nm{flex:1}
+.inv-row .bar{width:220px;height:14px;background:#262626;margin-right:30px;border-radius:7px;overflow:hidden}
+.inv-row .bar i{display:block;height:100%;background:var(--w);border-radius:7px}
+.inv-row .q{width:90px;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:26px;background:var(--o);color:var(--k);font-weight:900;font-size:50px;padding:34px 56px;border-radius:100px;letter-spacing:-.02em;text-transform:uppercase}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50}
+.br{position:absolute;width:44px;height:44px;border-color:rgba(245,243,239,.8);border-style:solid}
+#grain{position:absolute;inset:0;width:100%;height:100%;z-index:60;opacity:.09;mix-blend-mode:screen}
+#vig{position:absolute;inset:0;z-index:55;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%)}
+#flash{position:absolute;inset:0;z-index:58;background:var(--o);opacity:0;mix-blend-mode:screen}
+.deco{position:absolute;border:3px solid rgba(255,90,31,.55);border-radius:50%}
+.plus{position:absolute;font-family:"JetBrains Mono",monospace;font-size:46px;color:rgba(245,243,239,.35);font-weight:300}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="world">
+
+  <!-- ===== S1 HOOK ===== -->
+  <section class="scene" style="left:0;top:0">
+    <div class="deco" data-a="spin" style="left:640px;top:300px;width:520px;height:520px;border-style:dashed"></div>
+    <div class="plus" data-a="pop" data-t=".4" style="left:120px;top:420px">+</div>
+    <div class="plus" data-a="pop" data-t=".55" style="left:900px;top:1380px">+</div>
+    <div class="abs mono" style="left:90px;top:520px;font-size:26px;color:var(--g)">
+      <span class="m"><span class="mi" data-a="up" data-t=".15">// para emprendedores que venden</span></span>
+    </div>
+    <div class="abs h" style="left:84px;top:600px;font-size:118px">
+      <div><span class="m"><span class="mi" data-a="up" data-t=".3">¿Tus clientes</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t=".42">te preguntan</span></span></div>
+      <div><span class="w" data-a="wipe" data-t=".6" data-d=".8"><span class="wt o">el precio</span><i class="wb"></i></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t=".78">por WhatsApp</span></span><span class="m"><span class="mi o" data-a="up" data-t="1.0">?</span></span></div>
+    </div>
+    <div class="line" data-a="grow" data-t="1.25" data-d=".7" style="left:90px;top:1160px;width:620px"></div>
+    <div class="abs mono" style="left:90px;top:1200px;font-size:28px;color:var(--w)">
+      <span class="m"><span class="mi" data-a="up" data-t="1.5">una y otra y otra vez…</span></span>
+    </div>
+  </section>
+
+  <!-- ===== S2 PROBLEMA ===== -->
+  <section class="scene" style="left:0;top:2300px">
+    <div class="abs" style="left:90px;top:250px">
+      <span class="tag mono"><span class="m"><span class="mi" data-a="up" data-t="3.55"><b>01</b></span></span><span class="m"><span class="mi" data-a="up" data-t="3.65">El problema</span></span></span>
+    </div>
+    <div class="phone" data-a="pop" data-t="3.6" data-d=".7" style="left:310px;top:340px">
+      <div class="notch"></div>
+      <div class="scr">
+        <div class="chathead"><div class="av"></div><div><div style="font-size:30px;font-weight:800">Clientes</div><div style="font-size:20px;color:var(--g)">escribiendo…</div></div></div>
+        <div class="bub" data-a="pop" data-t="3.95" style="top:180px">¿Precio? <small>10:02</small></div>
+        <div class="bub" data-a="pop" data-t="4.25" style="top:300px">¿Tienes en talla M? <small>10:02</small></div>
+        <div class="bub" data-a="pop" data-t="4.5" style="top:420px">¿Me pasas fotos? 📸<small>10:03</small></div>
+        <div class="bub" data-a="pop" data-t="4.72" style="top:540px">¿Qué colores hay? <small>10:03</small></div>
+        <div class="bub" data-a="pop" data-t="4.92" style="top:660px">¿Aún está disponible? <small>10:04</small></div>
+        <div class="bub" data-a="pop" data-t="5.1" style="top:780px;background:#2a1a12">¿¿Precio?? 🙏 <small>10:04</small></div>
+      </div>
+    </div>
+    <div class="badge" data-a="pop" data-t="4.1" style="left:690px;top:330px"><span data-a="count" data-t="4.1" data-d="1.6" data-from="1" data-to="99" data-pre="+">1</span></div>
+    <div class="abs" style="left:90px;top:1330px;display:flex;flex-direction:column;gap:42px">
+      <div class="row"><span class="x" data-a="pop" data-t="5.9">✕</span><span class="m"><span class="mi" data-a="up" data-t="5.95">Respondes lo mismo 100 veces</span></span></div>
+      <div class="row"><span class="x" data-a="pop" data-t="6.5">✕</span><span class="m"><span class="mi" data-a="up" data-t="6.55">Tus fotos se pierden en el chat</span></span></div>
+      <div class="row"><span class="x" data-a="pop" data-t="7.1">✕</span><span class="m"><span class="mi" data-a="up" data-t="7.15">No sabes qué te queda en stock</span></span></div>
+    </div>
+    <div class="abs h" id="glitch" style="left:90px;top:1660px;font-size:84px">
+      <span class="w" data-a="wipe" data-t="7.8" data-d=".7"><span class="wt">= ventas <span class="o">perdidas</span></span><i class="wb"></i></span>
+    </div>
+  </section>
+
+  <!-- ===== S3 SOLUCIÓN ===== -->
+  <section class="scene" style="left:1500px;top:2300px">
+    <div class="abs" style="left:-400px;top:-400px;width:1880px;height:2700px;overflow:hidden"><div id="orb" class="abs" style="left:940px;top:1360px;width:0;height:0;border-radius:50%;background:var(--o);transform:translate(-50%,-50%)"></div></div>
+    <div class="abs mono" style="left:110px;top:640px;font-size:30px;color:var(--k);font-weight:700">
+      <span class="m"><span class="mi" data-a="up" data-t="9.85">02 — la solución</span></span>
+    </div>
+    <div class="abs h" style="left:100px;top:710px;font-size:126px;color:var(--k)">
+      <div><span class="m"><span class="mi" data-a="up" data-t="9.95">Vende</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t="10.07">en piloto</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t="10.19">automático</span></span></div>
+    </div>
+    <div class="line" data-a="grow" data-t="10.5" data-d=".6" style="left:100px;top:1160px;width:880px;background:var(--k);height:10px"></div>
+  </section>
+
+  <!-- ===== S4 WEB VS CATÁLOGO ===== -->
+  <section class="scene" style="left:1500px;top:4500px;height:2700px">
+    <div class="panel" data-a="fade" data-t="11.6" style="top:120px;height:1180px">
+      <div class="cor" style="left:-2px;top:-2px;border-width:6px 0 0 6px"></div>
+      <div class="cor" style="right:-2px;bottom:-2px;border-width:0 6px 6px 0"></div>
+      <div class="abs mono" style="left:60px;top:60px;font-size:24px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t="11.9">opción A</span></span></div>
+      <div class="abs h" style="left:54px;top:100px;font-size:118px">
+        <span class="m"><span class="mi" data-a="up" data-t="12.0">Página</span></span> <span class="w" data-a="wipe" data-t="12.15" data-d=".6"><span class="wt o">web</span><i class="wb"></i></span>
+      </div>
+      <div class="card" data-a="pop" data-t="12.4" data-d=".7" style="left:60px;top:270px;width:840px;height:470px;border:2px solid #2a2a2a">
+        <div style="height:50px;background:#101010;display:flex;align-items:center;gap:12px;padding:0 22px">
+          <i style="width:16px;height:16px;border-radius:50%;background:#444"></i><i style="width:16px;height:16px;border-radius:50%;background:#444"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--o)"></i>
+          <span class="mono" style="margin-left:20px;font-size:16px;color:var(--g);letter-spacing:.05em;text-transform:none">www.tunegocio.com</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:22px 34px;font-size:20px;color:#999;font-weight:600"><b style="color:var(--w);font-size:24px">TU MARCA<span class="o">.</span></b><span>Inicio · Servicios · Nosotros · Contacto</span></div>
+        <div class="abs" style="left:34px;top:150px;width:420px">
+          <div style="height:30px;width:380px;background:var(--w);border-radius:6px" data-a="grow" data-t="12.8" data-d=".4"></div>
+          <div style="height:30px;width:280px;background:var(--w);border-radius:6px;margin-top:14px" data-a="grow" data-t="12.9" data-d=".4"></div>
+          <div style="height:14px;width:360px;background:#333;border-radius:4px;margin-top:28px" data-a="grow" data-t="13.0" data-d=".4"></div>
+          <div style="height:14px;width:300px;background:#333;border-radius:4px;margin-top:12px" data-a="grow" data-t="13.05" data-d=".4"></div>
+          <div data-a="pop" data-t="13.2" style="margin-top:30px;width:200px;height:56px;border-radius:30px;background:var(--o)"></div>
+        </div>
+        <div data-a="pop" data-t="13.0" class="abs" style="left:500px;top:130px;width:300px;height:280px;border-radius:20px;background:linear-gradient(135deg,var(--o),#7a2405)"></div>
+      </div>
+      <div class="abs" style="left:60px;top:790px;display:flex;flex-direction:column;gap:30px">
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="13.3">✓</span><span class="m"><span class="mi" data-a="up" data-t="13.35">Te encuentran en Google</span></span></div>
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="13.6">✓</span><span class="m"><span class="mi" data-a="up" data-t="13.65">Quién eres, servicios y contacto</span></span></div>
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="13.9">✓</span><span class="m"><span class="mi" data-a="up" data-t="13.95">Imagen pro = más <span class="o">confianza</span></span></span></div>
+      </div>
+      <div class="abs mono" style="right:60px;bottom:50px;font-size:24px;color:var(--o)"><span class="m"><span class="mi" data-a="up" data-t="14.1">→ ideal para servicios</span></span></div>
+    </div>
+
+    <div class="abs h" data-a="pop" data-t="17.75" data-d=".6" style="left:440px;top:1240px;width:200px;height:200px;border-radius:50%;background:var(--o);color:var(--k);font-size:84px;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 0 0 16px var(--k)">VS</div>
+
+    <div class="panel" data-a="fade" data-t="14.3" style="top:1400px;height:1180px">
+      <div class="cor" style="left:-2px;top:-2px;border-width:6px 0 0 6px"></div>
+      <div class="cor" style="right:-2px;bottom:-2px;border-width:0 6px 6px 0"></div>
+      <div class="abs mono" style="left:60px;top:60px;font-size:24px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t="14.75">opción B</span></span></div>
+      <div class="abs h" style="left:54px;top:100px;font-size:118px">
+        <span class="w" data-a="wipe" data-t="14.85" data-d=".6"><span class="wt o">Catálogo</span><i class="wb"></i></span>
+      </div>
+      <div class="abs" style="left:60px;top:260px;width:840px;height:500px">
+        <div class="prod" data-a="pop" data-t="15.1" style="left:0;top:0"><i style="background:linear-gradient(135deg,#ff5a1f,#ff9a6b)"></i><p>Producto 01</p><b>$12</b></div>
+        <div class="prod" data-a="pop" data-t="15.18" style="left:216px;top:0"><i style="background:linear-gradient(135deg,#f5f3ef,#9b9791)"></i><p>Producto 02</p><b>$18</b></div>
+        <div class="prod" data-a="pop" data-t="15.26" style="left:432px;top:0"><i style="background:linear-gradient(135deg,#3a3a3a,#141414)"></i><p>Producto 03</p><b>$9</b></div>
+        <div class="prod" data-a="pop" data-t="15.34" style="left:648px;top:0"><i style="background:linear-gradient(135deg,#ff7a3d,#5a1a05)"></i><p>Producto 04</p><b>$25</b></div>
+        <div data-a="pop" data-t="15.6" class="abs" style="left:0;top:290px;width:840px;height:96px;border-radius:50px;background:#25D366;color:#062b14;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;gap:18px">
+          <span style="font-size:40px">🛒</span> PEDIR POR WHATSAPP
+        </div>
+        <div id="cursor" class="abs" style="left:600px;top:420px;width:56px;height:56px;font-size:56px;line-height:1;opacity:0">👆</div>
+      </div>
+      <div class="abs" style="left:60px;top:790px;display:flex;flex-direction:column;gap:30px">
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="15.9">✓</span><span class="m"><span class="mi" data-a="up" data-t="15.95">Todos tus productos con foto y precio</span></span></div>
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="16.2">✓</span><span class="m"><span class="mi" data-a="up" data-t="16.25">El cliente elige y te pide directo</span></span></div>
+        <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="16.5">✓</span><span class="m"><span class="mi" data-a="up" data-t="16.55">Cero preguntas <span class="o">repetidas</span></span></span></div>
+      </div>
+      <div class="abs mono" style="right:60px;bottom:50px;font-size:24px;color:var(--o)"><span class="m"><span class="mi" data-a="up" data-t="16.7">→ ideal para vender productos</span></span></div>
+    </div>
+  </section>
+
+  <!-- ===== S5 INVENTARIO ===== -->
+  <section class="scene" style="left:0;top:4800px">
+    <div class="deco" data-a="spin" style="left:-200px;top:1300px;width:600px;height:600px"></div>
+    <div class="abs" style="left:90px;top:300px">
+      <span class="tag mono"><span class="m"><span class="mi" data-a="up" data-t="19.3"><b>+ BONUS</b></span></span><span class="m"><span class="mi" data-a="up" data-t="19.4">incluido</span></span></span>
+    </div>
+    <div class="abs h" style="left:84px;top:380px;font-size:150px">
+      <div><span class="m"><span class="mi" data-a="up" data-t="19.45">Almacén</span></span></div>
+      <div><span class="w" data-a="wipe" data-t="19.6" data-d=".6"><span class="wt o">inventario</span><i class="wb"></i></span></div>
+    </div>
+    <div class="card" data-a="pop" data-t="19.9" data-d=".6" style="left:90px;top:720px;width:900px;height:620px;border:2px solid #2a2a2a;background:#111">
+      <div style="display:flex;justify-content:space-between;padding:32px 40px 18px;font-size:22px" class="mono"><span style="color:var(--g)">stock en vivo</span><span class="o">● online</span></div>
+      <div class="inv-row" style="top:90px"><i class="sw" style="background:var(--o)"></i><span class="nm">Producto 01</span><span class="bar"><i data-a="barw" data-t="20.1" data-from="90" data-to="72"></i></span><span class="q" data-a="count" data-t="20.1" data-d="2" data-from="48" data-to="36">48</span></div>
+      <div class="inv-row" style="top:186px"><i class="sw" style="background:var(--w)"></i><span class="nm">Producto 02</span><span class="bar"><i data-a="barw" data-t="20.2" data-from="70" data-to="55"></i></span><span class="q" data-a="count" data-t="20.2" data-d="2" data-from="31" data-to="24">31</span></div>
+      <div class="inv-row" style="top:282px"><i class="sw" style="background:#3a3a3a"></i><span class="nm">Producto 03</span><span class="bar"><i id="lowbar" data-a="barw" data-t="20.3" data-from="40" data-to="6"></i></span><span class="q" id="lowq" data-a="count" data-t="20.3" data-d="1.8" data-from="15" data-to="2">15</span></div>
+      <div class="inv-row" style="top:378px"><i class="sw" style="background:#ff9a6b"></i><span class="nm">Producto 04</span><span class="bar"><i data-a="barw" data-t="20.4" data-from="85" data-to="80"></i></span><span class="q" data-a="count" data-t="20.4" data-d="2" data-from="57" data-to="54">57</span></div>
+      <div id="alert" data-a="pop" data-t="21.9" class="abs mono" style="left:40px;right:40px;bottom:36px;height:80px;background:var(--o);color:var(--k);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;border-radius:14px">⚠ Producto 03: stock bajo — reponer</div>
+    </div>
+    <div class="abs" style="left:90px;top:1420px;display:flex;flex-direction:column;gap:28px">
+      <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="20.6">✓</span><span class="m"><span class="mi" data-a="up" data-t="20.65">Entradas y salidas al día</span></span></div>
+      <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="20.95">✓</span><span class="m"><span class="mi" data-a="up" data-t="21.0">Alertas de stock bajo</span></span></div>
+      <div class="row" style="font-size:38px"><span class="ck" data-a="pop" data-t="21.3">✓</span><span class="m"><span class="mi" data-a="up" data-t="21.35">Sabes qué vender y qué reponer</span></span></div>
+    </div>
+  </section>
+
+  <!-- ===== S6 OFERTA ===== -->
+  <section class="scene" style="left:0;top:7400px">
+    <div class="deco" data-a="spin" style="left:290px;top:520px;width:500px;height:500px;border-style:dashed;opacity:.6"></div>
+    <div class="abs" style="left:0;right:0;top:250px;text-align:center">
+      <span class="tag mono"><span class="m"><span class="mi" data-a="up" data-t="23.3"><b>PROMO</b></span></span><span class="m"><span class="mi" data-a="up" data-t="23.4">por tiempo limitado</span></span></span>
+    </div>
+    <div class="abs h" style="left:0;right:0;top:340px;text-align:center;font-size:84px">
+      <div><span class="m"><span class="mi" data-a="up" data-t="23.5">Página <span style="font-weight:300;text-transform:lowercase" class="o">o</span> catálogo</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t="23.65"><span class="o">+</span> inventario</span></span></div>
+    </div>
+    <div class="abs mono" style="left:0;right:0;top:600px;text-align:center;font-size:30px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t="23.95">todo por solo</span></span></div>
+    <div id="price" class="abs h" style="left:0;right:0;top:640px;text-align:center;font-size:400px;letter-spacing:-.06em;line-height:1">
+      <span class="m" style="padding-bottom:.02em"><span class="mi" data-a="up" data-t="24.1" data-d=".7"><span class="o">$</span><span data-a="count" data-t="24.1" data-d=".9" data-from="0" data-to="60">0</span></span></span>
+    </div>
+    <div class="line" data-a="grow" data-t="25.0" data-d=".6" style="left:240px;top:1080px;width:600px"></div>
+    <div class="abs" style="left:0;right:0;top:1130px;text-align:center;font-size:38px;font-weight:600;color:#cfccc6">
+      <span class="m"><span class="mi" data-a="up" data-t="25.2">Tú solo cubres <b style="color:var(--w)">hosting y dominio</b></span></span>
+    </div>
+    <div class="abs" data-a="pop" data-t="25.7" style="left:140px;width:800px;top:1240px;border:3px dashed var(--o);border-radius:24px;padding:30px;text-align:center;font-size:40px;font-weight:800">
+      ¿Algo a tu medida? <span class="o">Hablemos de<br>un mejor precio</span> 🤝
+    </div>
+  </section>
+
+  <!-- ===== S7 CTA ===== -->
+  <section class="scene" style="left:1500px;top:7400px">
+    <div class="deco" data-a="spin" style="left:700px;top:150px;width:460px;height:460px"></div>
+    <div class="abs h" style="left:84px;top:420px;font-size:150px">
+      <div><span class="m"><span class="mi" data-a="up" data-t="27.75">Tu negocio</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t="27.87">merece</span></span></div>
+      <div><span class="w" data-a="wipe" data-t="28.0" data-d=".7"><span class="wt o">verse pro.</span><i class="wb"></i></span></div>
+    </div>
+    <div class="line" data-a="grow" data-t="28.6" data-d=".6" style="left:90px;top:900px;width:900px;height:4px;background:#333"></div>
+    <div class="abs" data-a="pop" data-t="28.9" data-d=".7" id="cta" style="left:90px;top:980px"><span class="btn">Escríbeme hoy <span style="font-size:56px">→</span></span></div>
+    <div class="abs mono" style="left:90px;top:1180px;font-size:26px;color:var(--g);letter-spacing:.08em;text-transform:none">
+      <span class="m"><span class="mi" data-a="up" data-t="29.4">mira mis proyectos en</span></span>
+    </div>
+    <div class="abs" style="left:90px;top:1225px;font-size:36px;font-weight:700;color:var(--w)">
+      <span data-a="type" data-t="29.6" data-d="1.2" data-text="portafoliogalejandrafernandez.netlify.app"></span><span id="caret" class="o">|</span>
+    </div>
+    <div class="abs" style="left:90px;top:1420px">
+      <div class="h" style="font-size:72px;letter-spacing:-.03em"><span class="m"><span class="mi" data-a="up" data-t="30.4">Alejandra Fernández</span></span><span class="m"><span class="mi o" data-a="up" data-t="30.55">.</span></span></div>
+      <div class="mono" style="font-size:24px;color:var(--g);margin-top:16px"><span class="m"><span class="mi" data-a="up" data-t="30.7">diseño web · catálogos · inventario</span></span></div>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="flash"></div>
+  <div id="vig"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div id="hud">
+    <div class="br" style="left:40px;top:40px;border-width:4px 0 0 4px"></div>
+    <div class="br" style="right:40px;top:40px;border-width:4px 4px 0 0"></div>
+    <div class="br" style="left:40px;bottom:40px;border-width:0 0 4px 4px"></div>
+    <div class="br" style="right:40px;bottom:40px;border-width:0 4px 4px 0"></div>
+    <div class="mono abs" style="left:100px;top:56px;font-size:20px">A. Fernández / web studio 2026</div>
+    <div class="mono abs" style="right:100px;top:56px;font-size:20px"><span id="rec" class="o">●</span> <span id="scn">00 / intro</span></div>
+    <div class="mono abs" style="left:100px;bottom:58px;font-size:20px">1080×1920 · 30 fps · 120 bpm</div>
+    <div class="mono abs" style="right:100px;bottom:58px;font-size:20px" id="tc">TC 00:00:00:00</div>
+    <div class="abs" style="left:0;bottom:0;height:8px;background:var(--o)" id="prog"></div>
+  </div>
+</div>
+
+<script>
+const DUR = 32;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const E={
+  lin:x=>x,
+  out3:x=>1-Math.pow(1-x,3),
+  outExpo:x=>x===1?1:1-Math.pow(2,-10*x),
+  inOutExpo:x=>x===0?0:x===1?1:x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2,
+  inOut3:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  outBack:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+};
+const CAM=[
+ [0,   540, 860, 1.45, -6, 8, 'lin'],
+ [1.0, 540, 940, 1.0,  0,  0, 'outExpo'],
+ [3.2, 540, 990, 1.07, .6, 0, 'lin'],
+ [3.75,540,3100, 1.12,-1.5,0, 'inOutExpo'],
+ [5.6, 540,3130, 1.18, 0,  0, 'inOut3'],
+ [6.2, 540,3700, 1.08, .8, 0, 'inOutExpo'],
+ [9.3, 540,3740, 1.12, 0,  0, 'lin'],
+ [9.8, 2040,3260,1.0,  3,  0, 'inOutExpo'],
+ [11.4,2040,3260,1.06, 0,  0, 'out3'],
+ [11.95,2040,5180,1.1,-2, 0, 'inOutExpo'],
+ [14.4,2040,5230,1.14, 0,  0, 'lin'],
+ [14.95,2040,6440,1.1, 1.5,0, 'inOutExpo'],
+ [17.3,2040,6480,1.14, 0,  0, 'lin'],
+ [17.85,2040,5850,.7,  0,  6, 'inOutExpo'],
+ [19.05,2040,5850,.74, 0,  4, 'lin'],
+ [19.55,540,5700, 1.0,-2.5,0, 'inOutExpo'],
+ [21.3, 540,5850, 1.1, 0,  0, 'inOut3'],
+ [23.1, 540,5880, 1.08, 0,  0, 'lin'],
+ [23.6, 540,8320, 1.0,  2,  0, 'inOutExpo'],
+ [24.6, 540,8380, 1.1, 0,  0, 'inOut3'],
+ [25.4, 540,8400, 1.13, 0,  0, 'lin'],
+ [26.0, 540,8460, 1.0,  0,  0, 'inOut3'],
+ [27.4, 540,8470, 1.04, 0,  0, 'lin'],
+ [27.95,2040,8330,1.0,-2,  0, 'inOutExpo'],
+ [32,   2040,8380,1.07, 0,  0, 'out3'],
+];
+function cam(t){
+  let i=0; while(i<CAM.length-1 && t>CAM[i+1][0]) i++;
+  const a=CAM[i], b=CAM[Math.min(i+1,CAM.length-1)];
+  if(t<=a[0]||a===b) return a.slice(1,6);
+  const p=E[b[6]](clamp((t-a[0])/(b[0]-a[0])));
+  return [1,2,3,4,5].map(k=>a[k]+(b[k]-a[k])*p);
+}
+const SHAKE=[[1.0,10],[9.8,16],[24.15,26],[28.0,10],[7.8,12]];
+function shake(t){
+  let x=0,y=0,r=0;
+  for(const [t0,a] of SHAKE){const d=t-t0; if(d<0||d>.5) continue; const k=a*Math.exp(-d*9);
+    x+=Math.sin(d*90)*k; y+=Math.cos(d*77)*k; r+=Math.sin(d*60)*k*.04;}
+  return [x,y,r];
+}
+const FLASH=[[3.75,.25],[9.75,.55],[24.15,.4],[27.95,.2],[19.55,.2]];
+const els=[...document.querySelectorAll('[data-a]')];
+const world=document.getElementById('world'), bg=document.getElementById('bg');
+function prog(el,t,dd){const t0=+el.dataset.t, d=+(el.dataset.d||dd); return clamp((t-t0)/d);}
+function seek(t){
+  const c=cam(t), c2=cam(Math.max(0,t-1/30)), s=shake(t);
+  const vx=(c[0]-c2[0]), vy=(c[1]-c2[1]), vs=(c[2]-c2[2])*900;
+  const vel=Math.hypot(vx,vy)+Math.abs(vs);
+  const blur=clamp(vel/22,0,14);
+  world.style.transform=`translate(${540+s[0]}px,${960+s[1]}px) rotateX(${c[4]}deg) rotateZ(${c[3]+s[2]}deg) scale(${c[2]}) translate(${-c[0]}px,${-c[1]}px)`;
+  world.style.filter=blur>.3?`blur(${blur.toFixed(2)}px)`:'none';
+  const gx=(-c[0]*.35)%90, gy=(-c[1]*.35)%90;
+  bg.style.transform=`translate(${gx}px,${gy}px) rotate(${c[3]*.5}deg)`;
+  bg.style.filter=blur>.3?`blur(${(blur*.5).toFixed(2)}px)`:'none';
+  for(const el of els){
+    const a=el.dataset.a;
+    if(a==='up'){const p=E.outExpo(prog(el,t,.75)); el.style.transform=`translateY(${(1-p)*115}%) skewY(${(1-p)*6}deg)`;}
+    else if(a==='wipe'){const p=prog(el,t,.7); const wt=el.firstElementChild, wb=el.lastElementChild;
+      if(p<.5){const q=E.inOut3(p*2); wb.style.left='0'; wb.style.width=(q*100)+'%'; wt.style.visibility='hidden';}
+      else{const q=E.inOut3((p-.5)*2); wb.style.left=(q*100)+'%'; wb.style.width=((1-q)*100)+'%'; wt.style.visibility='visible';}
+      if(p===0){wb.style.width='0';}
+    }
+    else if(a==='pop'){const p=prog(el,t,.45); const q=E.outBack(p); el.style.transform=`scale(${Math.max(0,q)})`; el.style.opacity=p>0?1:0;}
+    else if(a==='fade'){const p=E.out3(prog(el,t,.5)); el.style.opacity=p; el.style.transform=`translateY(${(1-p)*60}px)`;}
+    else if(a==='grow'){const p=E.outExpo(prog(el,t,.6)); el.style.transform=`scaleX(${p})`; el.style.transformOrigin='0 50%';}
+    else if(a==='count'){const p=E.out3(prog(el,t,1)); const f=+(el.dataset.from||0), to=+el.dataset.to;
+      el.textContent=(el.dataset.pre||'')+Math.round(f+(to-f)*p);}
+    else if(a==='barw'){const p=E.inOut3(prog(el,t,2)); const f=+el.dataset.from,to=+el.dataset.to; el.style.width=(f+(to-f)*p)+'%';}
+    else if(a==='type'){const p=prog(el,t,1); const s=el.dataset.text; el.textContent=s.slice(0,Math.round(s.length*p));}
+    else if(a==='spin'){el.style.transform=`rotate(${t*14}deg) scale(${1+.04*Math.sin(t*2)})`;}
+  }
+  const op=E.inOutExpo(clamp((t-9.55)/.6)); const r=op*2600;
+  const orb=document.getElementById('orb'); orb.style.width=orb.style.height=r+'px'; orb.style.opacity=1-clamp((t-11.45)/.3);
+  const g=document.getElementById('glitch');
+  if(t>8.3&&t<9.4&&((t*30|0)%5<2)){const j=((t*997)%1-.5)*18; g.style.transform=`translateX(${j}px)`; g.style.textShadow=`${j}px 0 rgba(255,90,31,.8),${-j}px 0 rgba(255,255,255,.5)`;}
+  else{g.style.transform='';g.style.textShadow='';}
+  const lq=document.getElementById('lowq'), lb=document.getElementById('lowbar');
+  const low=t>21.5; lq.style.color=low?'var(--o)':''; lb.style.background=low?'var(--o)':'';
+  const cu=document.getElementById('cursor'); const cp=clamp((t-16.0)/.6);
+  cu.style.opacity=t>15.9&&t<17.6?1:0; cu.style.transform=`translate(${(1-E.out3(cp))*160}px,${(1-E.out3(cp))*140 - 110}px) scale(${t>16.6&&t<16.8?.85:1})`;
+  const cta=document.getElementById('cta').firstElementChild;
+  const pl=t>29.6?(Math.sin((t-29.6)*6)*.5+.5):0;
+  cta.style.boxShadow=`0 0 0 ${pl*22}px rgba(255,90,31,${.35*(1-pl)}),0 20px 60px rgba(255,90,31,.35)`;
+  document.getElementById('price').style.textShadow=t>24.6?`0 0 ${60+Math.sin(t*5)*20}px rgba(255,90,31,.35)`:'none';
+  let f=0; for(const [t0,a] of FLASH){const d=t-t0; if(d>=0&&d<.35) f=Math.max(f,a*(1-d/.35));}
+  document.getElementById('flash').style.opacity=f;
+  document.getElementById('caret').style.opacity=t>29.6&&((t*2)|0)%2===0?1:0;
+  const fr=Math.round(t*30); const ss=Math.floor(fr/30), ff=fr%30;
+  document.getElementById('tc').textContent=`TC 00:00:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+  document.getElementById('prog').style.width=(t/DUR*100)+'%';
+  document.getElementById('rec').style.opacity=((t*2)|0)%2?0.25:1;
+  const sc=t<3.6?'00 / intro':t<9.6?'01 / problema':t<11.8?'02 / solución':t<19.3?'03 / web vs catálogo':t<23.3?'04 / inventario':t<27.7?'05 / promo':'06 / contacto';
+  document.getElementById('scn').textContent=sc;
+  grain(t);
+}
+const gc=document.getElementById('grain').getContext('2d');
+const noise=[];
+(function(){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(let n=0;n<6;n++){const id=gc.createImageData(540,960);for(let i=0;i<id.data.length;i+=4){const v=rnd()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}noise.push(id)}})();
+function grain(t){gc.putImageData(noise[Math.round(t*30)%6],0,0)}
+window.seek=seek;
+seek(0);
+if(!navigator.webdriver){let st=performance.now();(function loop(){seek(((performance.now()-st)/1000)%DUR);requestAnimationFrame(loop)})();}
+</script>
+</body>
+</html>
