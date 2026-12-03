@@ -3,3 +3,4 @@ video-ad/video_noaudio.mp4
 video-ad/naranja_noaudio.mp4
 video-ad/*_noaudio.mp4
 video-ad/*.wav
+video-ad/**/*.wav
