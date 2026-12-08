@@ -5,3 +5,4 @@ video-ad/*_noaudio.mp4
 video-ad/*.wav
 video-ad/**/*.wav
 video-ad/**/*_noaudio.mp4
+__pycache__/
