@@ -1,0 +1,71 @@
+  <!-- ===== HOOK (0 – 3.8) ===== -->
+  <section class="scene" style="left:0;top:0">
+    <div class="deco" data-a="spin" style="left:600px;top:220px;width:560px;height:560px;border-style:dashed"></div>
+    <div class="abs mono" style="left:90px;top:520px;font-size:26px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t=".1">// proceso de compra</span></span></div>
+    <div class="abs h fit" style="left:84px;top:590px;font-size:170px">
+      <div><span class="m"><span class="mi" data-a="up" data-t=".2">Así compra</span></span></div>
+      <div><span class="w" data-a="hl" data-t=".55" data-d=".6"><i class="wb" style="left:-14px;top:14%;bottom:-2%"></i><span class="wt"><em style="color:var(--k)">tu cliente</em></span></span> <span class="m"><span class="mi" data-a="up" data-t=".95">🛍️</span></span></div>
+    </div>
+    <div class="abs h fit" style="left:84px;top:1060px;font-size:92px">
+      <span class="m"><span class="mi" data-a="up" data-t="1.6">sin que respondas nada 🤐</span></span>
+    </div>
+  </section>
+
+  <!-- ===== TIENDA (3.8 – 17.8) ===== -->
+  <section class="scene" style="left:0;top:2300px">
+    <div class="dphone" data-a="pop" data-t="3.85" data-d=".6" style="left:280px;top:330px">
+      <img class="ly" id="L_usd" src="../shots/store_usd.jpg">
+      <img class="ly" id="L_bcv" src="../shots/store_bcv.jpg">
+      <img class="ly" id="L_cart" src="../shots/store_cart.jpg">
+      <img class="ly" id="L_env" src="../shots/store_enviar.jpg">
+      <div class="ring" id="R_price"></div><div class="ring" id="R_bcv"></div><div class="ring" id="R_cart"></div><div class="ring" id="R_env"></div>
+      <div class="tap" id="T_demo">👆</div>
+    </div>
+    <div class="notif" id="N_order" style="top:420px;opacity:0">
+      <div class="hd"><i>✆</i> WhatsApp · ahora</div>
+      <div class="bd"><b>🛍️ ¡Nuevo pedido!</b><br>2 piezas · Al detal · Divisas<br>• Cartera de mano David Jones — $25<br>• Cartera Alex&amp;Mia — $25<br><b>Total: $50</b> · Cliente de ejemplo</div>
+    </div>
+    <div class="abs" data-a="pop" data-t="15.95" style="left:120px;top:1000px"><span class="chip" style="font-size:48px;padding:22px 36px">✅ Confirmas</span></div>
+    <div class="abs" data-a="pop" data-t="16.6" style="left:560px;top:1000px"><span class="chip" style="font-size:48px;padding:22px 36px">📦 Despachas</span></div>
+  </section>
+<!--CTA 1500 2300 18.0 "¿Lo quieres? Escríbeme" "para tu tienda 👇"-->
+<!--SCREEN-->
+  <div class="step" id="ST" style="top:1600px;z-index:45"><span></span></div>
+<!--SCRIPT-->
+<script>
+const _K=496/430, _pw=(ph,x,y)=>[ph[0]+ph[2]+12+x*_K, ph[1]+ph[3]+12+y*_K];
+const DEMO=[0,2300,280,330], dP=(x,y)=>_pw(DEMO,x,y);
+window.V={
+ DUR:22.5,
+ CAM:[
+  [0,    540, 860, 1.45,-6, 8,'lin'],
+  [0.9,  540, 900, 1.0,  0, 0,'outExpo'],
+  [1.4,  540, 930, 1.03, 0, 0,'lin'],
+  [1.9,  540,1000, 1.08, 0, 0,'inOut3'],
+  [3.6,  540,1010, 1.1,  0, 0,'lin'],
+  [4.1,  540,3150, 1.0,  2, 0,'inOutExpo'],
+  [5.4,  540,3160, 1.02, 0, 0,'lin'],
+  [5.9,  ...dP(215,672),1.5,0,0,'inOutExpo'],
+  [7.6,  ...dP(215,672),1.55,0,0,'lin'],
+  [8.1,  ...dP(280,118),1.55,0,0,'inOutExpo'],
+  [10.6, ...dP(280,118),1.6, 0,0,'lin'],
+  [11.0, 540,3150, 1.06, 0, 0,'inOutExpo'],
+  [12.0, 540,3160, 1.08, 0, 0,'lin'],
+  [12.5, ...dP(215,800),1.4, 0,0,'inOutExpo'],
+  [13.3, ...dP(215,800),1.45,0,0,'lin'],
+  [13.7, 540,3100, 1.04, 0, 0,'inOutExpo'],
+  [17.6, 540,3140, 1.08, 0, 0,'lin'],
+  [18.0, 2040,3200,1.0, -2, 0,'inOutExpo'],
+  [22.5, 2040,3240,1.06, 0, 0,'out3'],
+ ],
+ SHAKE:[[0.9,10],[4.1,8],[13.6,12],[18.0,8],[18.35,14]],
+ FLASH:[[4.1,.25],[13.6,.15],[18.0,.25]],
+ LAYERS:[['L_usd',3.9,8.0],['L_bcv',8.0,11.2],['L_cart',11.2,12.2],['L_env',12.2,19]],
+ RINGS:[['R_price',26,622,385,100,5.9,7.7],['R_bcv',150,96,268,46,8.3,10.6],['R_cart',12,90,406,212,11.3,12.1],['R_env',18,778,394,66,12.5,13.4]],
+ TAPS:{T_demo:[[11.05,160,420],[13.1,215,811]]},
+ STEPS:{ST:[[[4.0,'1','Entra por tu link'],[5.6,'2','Fotos y precios detal / mayor'],[8.0,'3','Paga en $ o en Bs (BCV)'],[11.2,'4','Lo agrega al carrito'],[12.2,'5','Pone sus datos'],[13.45,'6','¡Pedido a tu WhatsApp!']],15.8]},
+ NOTIF:[['N_order',13.6,18.1]],
+ PULSE:[['cta',19.5]],
+ SCN:[[0,'00 / proceso de compra'],[3.8,'01 / tu tienda'],[13.4,'02 / pedido'],[17.8,'03 / escríbeme']],
+};
+</script>

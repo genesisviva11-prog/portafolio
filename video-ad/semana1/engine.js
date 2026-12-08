@@ -66,6 +66,7 @@ function seek(t){
   for(const [id,a] of (V.CARETS||[])) $(id).style.opacity=(t>a&&((t*2)|0)%2===0)?1:0;
   for(const [id,a] of (V.PULSE||[])){const el=$(id); const pl=t>a?(Math.sin((t-a)*6)*.5+.5):0;
     el.style.boxShadow=`0 0 0 ${pl*22}px rgba(var(--glow),${.45*(1-pl)}),0 20px 70px rgba(var(--glow),.35)`;}
+  if(window.toonTick) toonTick(t);
   if(V.extra) V.extra(t,{E,clamp,lerp,K,$});
   let f=0; for(const [t0,a] of (V.FLASH||[])){const d=t-t0; if(d>=0&&d<.35) f=Math.max(f,a*(1-d/.35));}
   $('flash').style.opacity=f;
@@ -87,3 +88,18 @@ const gctx=$('grain').getContext('2d'); const noise=[];
 function grain(t){gctx.putImageData(noise[Math.round(t*30)%6],0,0)}
 window.seek=seek; seek(0);
 if(!navigator.webdriver){document.fonts.ready.then(()=>{fit();let st=performance.now();(function loop(){seek(((performance.now()-st)/1000)%DUR);requestAnimationFrame(loop)})();});}
+// muñequitos: V.TOONS = {id:{ph, talk:[[a,b],...], sleep:[a,b], gone:t, look:[px,py]}}
+window.toonTick=function(t){const V=window.V; if(!V.TOONS) return;
+  for(const id in V.TOONS){const c=V.TOONS[id]; const el=document.getElementById(id); if(!el) continue;
+    const tb=el.querySelector('.tb'), mo=el.querySelector('.mouth'), eyes=el.querySelectorAll('.eye');
+    const ph=c.ph||0; const talking=(c.talk||[]).some(([a,b])=>t>a&&t<b);
+    const bob=Math.sin(t*(talking?9:4)+ph);
+    let sx=1+bob*.03, sy=1-bob*.03, ty=Math.abs(bob)*-(talking?14:8);
+    if(c.gone!=null&&t>c.gone){const p=Math.min(1,(t-c.gone)/.3); sx*=1-p; sy*=1-p+.4*p*(1-p);}
+    tb.style.transform=`translateY(${ty}px) scale(${sx},${sy})`;
+    el.querySelectorAll('.leg').forEach(l=>l.style.opacity=(c.gone!=null&&t>c.gone)?0:1);
+    const mh=talking?16+30*Math.abs(Math.sin(t*17+ph)):(c.smile?34:22); mo.style.height=mh+'px';
+    mo.style.borderRadius=talking?'40px':'6px 6px 40px 40px';
+    const asleep=c.sleep&&t>c.sleep[0]&&t<c.sleep[1];
+    const bl=((t+ph)%3.2)<.13; eyes.forEach(e=>{e.style.transform=`scaleY(${asleep?.08:bl?.1:1})`; if(c.look){e.style.setProperty('--px',c.look[0]+'px');e.style.setProperty('--py',c.look[1]+'px');}});
+  }};

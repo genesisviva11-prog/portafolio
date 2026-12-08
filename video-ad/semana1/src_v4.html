@@ -1,0 +1,88 @@
+  <!-- ===== HOOK (0 – 4.0) ===== -->
+  <section class="scene" style="left:0;top:0">
+    <div class="deco" data-a="spin" style="left:560px;top:900px;width:560px;height:560px;border-style:dashed"></div>
+    <div class="abs mono" style="left:90px;top:430px;font-size:26px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t=".1">// tutorial almacén</span></span></div>
+    <div class="abs h fit" style="left:84px;top:500px;font-size:140px">
+      <div><span class="m"><span class="mi" data-a="up" data-t=".2">¿Te llegó</span></span></div>
+      <div><span class="w" data-a="hl" data-t=".5" data-d=".6"><i class="wb" style="left:-14px;top:14%;bottom:-2%"></i><span class="wt"><em style="color:var(--k)">mercancía nueva?</em></span></span></div>
+    </div>
+    <div class="abs" data-a="pop" data-t="1.1" style="left:800px;top:330px;font-size:170px">📦</div>
+    <div class="abs h fit" style="left:84px;top:900px;font-size:84px"><span class="m"><span class="mi" data-a="up" data-t="1.7">Así la subes en</span></span></div>
+    <div class="abs h" style="left:70px;top:1000px;font-size:340px;line-height:1"><span class="m"><span class="mi" data-a="up" data-t="2.6" data-d=".6"><em>1</em> min</span></span></div>
+  </section>
+
+  <!-- ===== ALMACÉN (4.0 – 17.6) ===== -->
+  <section class="scene" style="left:0;top:2300px">
+    <div class="dphone" data-a="pop" data-t="4.05" data-d=".6" style="left:280px;top:330px">
+      <img class="ly" id="L_alist" src="../shots/admin_list.jpg">
+      <img class="ly" id="L_aedit" src="../shots/admin_edit.jpg">
+      <img class="ly" id="L_store" src="../shots/store_usd.jpg">
+      <div class="ring" id="R_add"></div><div class="ring" id="R_ph"></div><div class="ring" id="R_nom"></div><div class="ring" id="R_mar"></div><div class="ring" id="R_col"></div><div class="ring" id="R_new"></div>
+      <div id="PED" style="position:absolute;left:0;top:500px;width:496px;height:500px;background:#F8F5F0;border-radius:34px 34px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.35);z-index:3;font-family:Inter,sans-serif;color:#1b1b1b;padding:30px 34px;opacity:0">
+        <div style="width:60px;height:6px;border-radius:3px;background:#d8cfc4;margin:-10px auto 22px"></div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:22px">💵 Precios</div>
+        <div style="font-size:20px;color:#7a6a5c;margin-bottom:8px">💎 Detal ($)</div>
+        <div id="PIN1" style="height:66px;border:2px solid #e0d6cc;border-radius:16px;background:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;padding:0 20px;margin-bottom:18px"></div>
+        <div style="font-size:20px;color:#7a6a5c;margin-bottom:8px">Al mayor ($)</div>
+        <div id="PIN2" style="height:66px;border:2px solid #e0d6cc;border-radius:16px;background:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;padding:0 20px;margin-bottom:26px"></div>
+        <div id="SAVE" style="height:72px;border-radius:36px;background:#0a0a0a;color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center">Guardar</div>
+      </div>
+      <div id="TOAST" style="position:absolute;left:98px;top:420px;width:300px;padding:16px;border-radius:40px;background:#1a7f37;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:24px;text-align:center;z-index:5;opacity:0">✓ Producto guardado</div>
+      <div id="NEW" style="position:absolute;left:30px;top:380px;padding:8px 16px;border-radius:20px;background:var(--o);color:#111;font-family:Inter,sans-serif;font-weight:900;font-size:24px;z-index:5;opacity:0">🆕 NUEVO</div>
+      <div class="tap" id="T_adm">👆</div>
+    </div>
+  </section>
+<!--CTA 1500 2300 17.7 "Escríbeme" "y te monto el tuyo 👇"-->
+<!--SCREEN-->
+  <div class="step" id="ST" style="top:1600px;z-index:45"><span></span></div>
+<!--SCRIPT-->
+<script>
+const _K=496/430, _pw=(ph,x,y)=>[ph[0]+ph[2]+12+x*_K, ph[1]+ph[3]+12+y*_K];
+const ADM=[0,2300,280,330], aP=(x,y)=>_pw(ADM,x,y);
+window.V={
+ DUR:21.5,
+ CAM:[
+  [0,    540, 900, 1.45,-6, 8,'lin'],
+  [0.9,  540, 940, 1.0,  0, 0,'outExpo'],
+  [1.6,  540, 980, 1.03, 0, 0,'lin'],
+  [2.3,  540,1140, 1.08, 0, 0,'inOut3'],
+  [3.8,  540,1150, 1.1,  0, 0,'lin'],
+  [4.25, 540,3180, 1.02, 2, 0,'inOutExpo'],
+  [4.6,  540,3180, 1.03, 0, 0,'lin'],
+  [5.0,  ...aP(215,209),1.5,0,0,'inOutExpo'],
+  [6.6,  ...aP(215,209),1.53,0,0,'lin'],
+  [7.1,  ...aP(215,270),1.45,0,0,'inOutExpo'],
+  [9.2,  ...aP(215,270),1.48,0,0,'lin'],
+  [9.6,  ...aP(215,560),1.5,0,0,'inOutExpo'],
+  [11.5, ...aP(215,560),1.53,0,0,'lin'],
+  [12.0, 540,3360, 1.45, 0, 0,'inOutExpo'],
+  [14.6, 540,3370, 1.48, 0, 0,'lin'],
+  [15.1, 540,3180, 1.04, 0, 0,'inOutExpo'],
+  [15.5, 540,3180, 1.05, 0, 0,'lin'],
+  [15.9, ...aP(130,520),1.35,0,0,'inOutExpo'],
+  [17.3, ...aP(130,520),1.38,0,0,'lin'],
+  [17.75,2040,3200,1.0, -2, 0,'inOutExpo'],
+  [21.5, 2040,3240,1.06, 0, 0,'out3'],
+ ],
+ SHAKE:[[0.9,10],[2.6,16],[4.25,8],[14.35,10],[17.75,8],[18.05,14]],
+ FLASH:[[4.25,.25],[15.1,.15],[17.75,.25]],
+ LAYERS:[['L_alist',4.0,6.9],['L_aedit',6.9,15.2],['L_store',15.2,19]],
+ RINGS:[['R_add',14,186,402,46,5.1,6.7],['R_ph',44,160,112,112,7.9,9.2],['R_nom',44,477,342,49,9.7,10.4],['R_mar',44,553,168,49,10.35,11.0],['R_col',44,629,342,49,10.95,11.7],['R_new',18,312,194,492,15.6,17.5]],
+ TAPS:{T_adm:[[6.55,215,209],[12.1,200,620],[12.75,200,730],[14.3,215,830]]},
+ STEPS:{ST:[[[4.3,'1','Toca “+ Agregar producto”'],[7.0,'2','Sube las fotos 📸'],[9.5,'3','Nombre, marca y colores'],[11.95,'4','Precio detal y mayor 💵'],[14.3,'5','¡Guardas y listo! ✅'],[15.3,'','🛍️ Ya está en tu catálogo']],17.6]},
+ PULSE:[['cta',19.2]],
+ SCN:[[0,'00 / tutorial'],[4.0,'01 / agregar producto'],[15.2,'02 / en tu catálogo'],[17.6,'03 / escríbeme']],
+ extra(t,{E,clamp,$}){
+   const pe=$('PED'); const pin=E.out3(clamp((t-11.8)/.4)), pout=clamp((t-14.7)/.3);
+   pe.style.opacity=t>11.8&&t<15.0?1:0; pe.style.transform=`translateY(${(1-pin)*500+pout*500}px)`;
+   const car='<span style="color:#4285F4">|</span>';
+   const a=$('PIN1'), b=$('PIN2');
+   a.innerHTML=t<12.2?'':t<12.45?'2'+car:t<12.75?'25'+car:'25';
+   b.innerHTML=t<12.85?'':t<13.1?'2'+car:t<13.4?'20'+car:'20';
+   a.style.borderColor=(t>12.1&&t<12.8)?'#0a0a0a':'#e0d6cc'; b.style.borderColor=(t>12.75&&t<13.5)?'#0a0a0a':'#e0d6cc';
+   $('SAVE').style.transform=(t>14.3&&t<14.45)?'scale(.94)':'';
+   const to=$('TOAST'); const tp=E.outBack(clamp((t-14.45)/.35)); to.style.opacity=t>14.45&&t<15.3?1:0; to.style.transform=`translateY(${(1-tp)*-40}px) scale(${.8+.2*tp})`;
+   const nw=$('NEW'); const np=E.outBack(clamp((t-15.7)/.4)); nw.style.opacity=t>15.7?1:0; nw.style.transform=`scale(${np})`;
+ }
+};
+</script>
