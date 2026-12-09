@@ -1,0 +1,88 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>c4</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--o:#FF5A1F;--k:#0A0A0A;--k2:#141414;--k3:#1E1E1E;--w:#F5F3EF;--g:#8A8780}
+body{background:#222;font-family:Inter,sans-serif;color:var(--w);-webkit-font-smoothing:antialiased}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin:0 0 40px;
+  background:radial-gradient(120% 80% at 50% 35%,#17120f 0%,#0a0a0a 55%,#050505 100%)}
+.s::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:90px 90px}
+.a{position:absolute}
+.top{position:absolute;left:70px;right:70px;top:56px;display:flex;justify-content:space-between;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:600}
+.top b{color:var(--w);font-weight:900;letter-spacing:-.02em;font-size:30px;text-transform:none}
+.top b i{color:var(--o);font-style:normal}
+.bot{position:absolute;left:70px;right:70px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--g);font-weight:600}
+.bot .sw{color:var(--k);background:var(--o);padding:14px 24px;letter-spacing:.06em;font-weight:900}
+.h{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.92}
+.h em{font-style:normal;color:var(--o)}
+.hl{background:var(--o);color:var(--k);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.p{font-size:42px;line-height:1.3;font-weight:500;color:#d9d6cf}
+.p b{color:var(--w);font-weight:800}
+.p em{font-style:normal;color:var(--o);font-weight:800}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;background:var(--o);color:var(--k);font-weight:900;font-size:68px}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--o);color:var(--k);font-weight:800;font-size:34px}
+.chip.o{background:transparent;color:var(--w);border:3px solid rgba(245,243,239,.25)}
+.row{position:absolute;left:70px;right:70px;padding:30px 36px;background:rgba(245,243,239,.05);border:2px solid rgba(245,243,239,.13);display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:700}
+.row b{font-weight:900;font-size:50px}
+.row.on{background:var(--o);color:var(--k);border:0}
+.ph{position:absolute;border:12px solid #050505;border-radius:58px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #333,0 50px 120px rgba(0,0,0,.7),0 0 140px rgba(255,90,31,.22)}
+.ph img{position:absolute;left:0;top:0;width:100%}
+.ring{position:absolute;border:6px solid var(--o);border-radius:14px;box-shadow:0 0 0 8px rgba(255,90,31,.25),0 0 40px rgba(255,90,31,.7)}
+.big{font-size:300px;line-height:1}
+.tbl{position:absolute;left:70px;right:70px;border-collapse:collapse;font-size:34px}
+.tbl td,.tbl th{padding:22px 20px;border-bottom:2px solid rgba(245,243,239,.12);text-align:left}
+.tbl th{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);font-weight:700}
+.tbl td.y{color:var(--o);font-weight:900}
+.bub{position:absolute;padding:28px 38px;border-radius:40px 40px 40px 10px;background:#fff;color:#111;font-weight:800;font-size:54px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bub small{display:block;font-size:22px;color:#888;font-weight:600;margin-top:6px;text-align:right}
+.kw{display:inline-block;border:8px solid var(--o);padding:.05em .25em .1em;color:var(--o)}
+.btn{display:inline-flex;align-items:center;gap:20px;background:var(--o);color:var(--k);font-weight:900;text-transform:uppercase;font-size:44px;padding:30px 56px;border-radius:100px}
+/* muñequitos */
+.toon{position:absolute;width:300px;height:360px}
+.toon .tb{position:absolute;left:0;top:0;width:300px;height:300px;border-radius:48% 48% 44% 44%;background:var(--c);box-shadow:inset -22px -26px 0 rgba(0,0,0,.13),0 30px 60px rgba(0,0,0,.45)}
+.toon .eye{position:absolute;top:92px;width:64px;height:76px;background:#fff;border-radius:50%}
+.toon .eye.l{left:68px}.toon .eye.r{right:68px}
+.toon .eye::after{content:'';position:absolute;left:var(--px,18px);top:var(--py,22px);width:30px;height:36px;background:#111;border-radius:50%}
+.toon .mouth{position:absolute;left:50%;top:188px;width:72px;height:var(--mh,26px);margin-left:-36px;background:#3a1010;border-radius:6px 6px 40px 40px}
+.toon .cheek{position:absolute;top:178px;width:42px;height:22px;border-radius:50%;background:rgba(255,110,140,.55)}
+.toon .cheek.l{left:38px}.toon .cheek.r{right:38px}
+.toon .leg{position:absolute;top:282px;width:46px;height:70px;border-radius:0 0 24px 24px;background:var(--c);filter:brightness(.8)}
+.toon .leg.l{left:80px}.toon .leg.r{right:80px}
+.toon .prop{position:absolute;font-size:110px;line-height:1}
+.toon.zz .eye{height:10px;top:125px}.toon.zz .eye::after{display:none}
+</style></head><body><div class="s" id="s1"><div class="top"><b>Alejandra<i>.</i></b><span>01 / 07</span></div><div class="a big" style="left:740px;top:170px;font-size:200px">🤯</div>
+  <div class="a mono" style="left:70px;top:190px">// tips de emprendimiento</div>
+  <div class="a h" style="left:70px;top:400px;font-size:112px;white-space:nowrap">¿Vendes mucho<br>pero no sabes<br><span class="hl">cuánto ganas?</span></div>
+  <div class="a p" style="left:70px;top:800px">Haz esto <b>todos los días</b> y <b>a fin de mes</b> 👉</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s2"><div class="top"><b>Alejandra<i>.</i></b><span>02 / 07</span></div><div class="a mono" style="left:70px;top:190px">// todos los días 📅</div>
+  <div class="a h" style="left:70px;top:240px;font-size:110px;white-space:nowrap">Anota <em>3</em> cosas</div>
+  <div class="row" style="top:470px"><span>💰 Lo que vendiste</span><b>$120</b></div>
+  <div class="row" style="top:600px"><span>🧾 Lo que gastaste</span><b>$35</b></div>
+  <div class="row on" style="top:730px"><span>📈 La tasa del día</span><b>✍️</b></div>
+  <div class="a p" style="left:70px;top:900px;width:940px">Te toma <b>2 minutos</b> antes de dormir 😴</div>
+  <div class="a mono" style="left:70px;top:1150px">*cifras de ejemplo</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s3"><div class="top"><b>Alejandra<i>.</i></b><span>03 / 07</span></div><div class="a h" style="left:70px;top:190px;font-size:90px">Tu hoja <em>diaria</em></div>
+  <table class="tbl" style="top:330px"><tr><th>Día</th><th>Vendí</th><th>Gasté</th><th>Tasa</th></tr>
+   <tr><td>Lun</td><td>$120</td><td>$35</td><td>36,4</td></tr>
+   <tr><td>Mar</td><td>$80</td><td>$10</td><td>36,5</td></tr>
+   <tr><td>Mié</td><td>$150</td><td>$60</td><td>36,9</td></tr>
+   <tr><td>Jue</td><td>$95</td><td>$20</td><td>37,2</td></tr>
+   <tr><td>Vie</td><td>$210</td><td>$45</td><td>37,6</td></tr>
+   <tr><td>Total</td><td class="y">$655</td><td class="y">$170</td><td></td></tr></table>
+  <div class="a mono" style="left:70px;top:1130px">*cifras de ejemplo · cópiala en tu cuaderno ✏️</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s4"><div class="top"><b>Alejandra<i>.</i></b><span>04 / 07</span></div><div class="a mono" style="left:70px;top:190px">// a fin de mes 🗓️</div>
+  <div class="a h" style="left:70px;top:240px;font-size:130px">Suma y resta</div>
+  <div class="row" style="top:470px"><span>Ventas del mes</span><b>$2.400</b></div>
+  <div class="row" style="top:600px"><span>− Gastos del mes</span><b>$1.500</b></div>
+  <div class="a" style="left:70px;top:740px;width:940px;height:8px;background:var(--o)"></div>
+  <div class="row on" style="top:790px"><span>= Ganancia real</span><b style="font-size:90px">$900</b></div>
+  <div class="a mono" style="left:70px;top:1150px">*cifras de ejemplo</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s5"><div class="top"><b>Alejandra<i>.</i></b><span>05 / 07</span></div><div class="a h" style="left:70px;top:200px;font-size:110px">Separa tu plata<br>de la del <em>negocio</em></div>
+  <div class="a" style="left:70px;top:520px;width:450px;height:440px;background:rgba(245,243,239,.05);border:2px solid rgba(245,243,239,.13);text-align:center;padding-top:60px"><div style="font-size:150px">👛</div><div class="h" style="font-size:52px;margin-top:20px">Tu plata</div></div>
+  <div class="a" style="left:560px;top:520px;width:450px;height:440px;background:var(--o);color:var(--k);text-align:center;padding-top:60px"><div style="font-size:150px">🏪</div><div class="h" style="font-size:52px;margin-top:20px">El negocio</div></div>
+  <div class="a p" style="left:70px;top:1020px;width:940px">Págate un <b>sueldo fijo</b>. Lo demás se queda para reinvertir 🔁</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s6"><div class="top"><b>Alejandra<i>.</i></b><span>06 / 07</span></div><div class="a h" style="left:70px;top:200px;font-size:110px">Mira tu<br><span class="hl">más vendido</span> 🏆</div>
+  <div class="a" style="left:70px;top:530px;width:940px">
+   <div style="height:110px;width:100%;background:var(--o);color:var(--k);display:flex;align-items:center;padding-left:30px;font-weight:800;font-size:38px;margin-bottom:24px">👜 Cartera negra · 24</div>
+   <div style="height:110px;width:62%;background:rgba(245,243,239,.15);display:flex;align-items:center;padding-left:30px;font-weight:800;font-size:38px;margin-bottom:24px">👛 Monedero · 15</div>
+   <div style="height:110px;width:35%;background:rgba(245,243,239,.15);display:flex;align-items:center;padding-left:30px;font-weight:800;font-size:38px">🎒 Morral · 8</div></div>
+  <div class="a p" style="left:70px;top:1010px;width:940px">Compra <b>más de lo que se vende</b>, menos de lo que no 💡</div>
+  <div class="a mono" style="left:70px;top:1180px">*cifras de ejemplo</div><div class="bot"><span>finanzas fáciles</span><span class="sw">desliza →</span></div></div><div class="s" id="s7"><div class="top"><b>Alejandra<i>.</i></b><span>07 / 07</span></div><div class="a h" style="left:70px;top:280px;font-size:120px">¿Te sirvió?</div>
+  <div class="a h" style="left:70px;top:440px;font-size:120px"><span class="hl">Guárdalo</span> 🔖</div>
+  <div class="a p" style="left:70px;top:640px;width:940px">y compártelo con una amiga emprendedora 💌</div>
+  <div class="a" style="left:70px;top:820px"><span class="btn">+ Seguir</span></div>
+  <div class="a p" style="left:70px;top:1010px;width:940px">Y si quieres tu <b>catálogo con almacén</b>, escríbeme <em>CATÁLOGO</em> 👇</div><div class="bot"><span>diseñadora web · valencia</span><span class="sw">guárdalo 🔖</span></div></div></body></html>

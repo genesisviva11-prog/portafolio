@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>c2</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--o:#FF5A1F;--k:#0A0A0A;--k2:#141414;--k3:#1E1E1E;--w:#F5F3EF;--g:#8A8780}
+body{background:#222;font-family:Inter,sans-serif;color:var(--w);-webkit-font-smoothing:antialiased}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin:0 0 40px;
+  background:radial-gradient(120% 80% at 50% 35%,#17120f 0%,#0a0a0a 55%,#050505 100%)}
+.s::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:90px 90px}
+.a{position:absolute}
+.top{position:absolute;left:70px;right:70px;top:56px;display:flex;justify-content:space-between;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:600}
+.top b{color:var(--w);font-weight:900;letter-spacing:-.02em;font-size:30px;text-transform:none}
+.top b i{color:var(--o);font-style:normal}
+.bot{position:absolute;left:70px;right:70px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--g);font-weight:600}
+.bot .sw{color:var(--k);background:var(--o);padding:14px 24px;letter-spacing:.06em;font-weight:900}
+.h{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.92}
+.h em{font-style:normal;color:var(--o)}
+.hl{background:var(--o);color:var(--k);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.p{font-size:42px;line-height:1.3;font-weight:500;color:#d9d6cf}
+.p b{color:var(--w);font-weight:800}
+.p em{font-style:normal;color:var(--o);font-weight:800}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;background:var(--o);color:var(--k);font-weight:900;font-size:68px}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--o);color:var(--k);font-weight:800;font-size:34px}
+.chip.o{background:transparent;color:var(--w);border:3px solid rgba(245,243,239,.25)}
+.row{position:absolute;left:70px;right:70px;padding:30px 36px;background:rgba(245,243,239,.05);border:2px solid rgba(245,243,239,.13);display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:700}
+.row b{font-weight:900;font-size:50px}
+.row.on{background:var(--o);color:var(--k);border:0}
+.ph{position:absolute;border:12px solid #050505;border-radius:58px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #333,0 50px 120px rgba(0,0,0,.7),0 0 140px rgba(255,90,31,.22)}
+.ph img{position:absolute;left:0;top:0;width:100%}
+.ring{position:absolute;border:6px solid var(--o);border-radius:14px;box-shadow:0 0 0 8px rgba(255,90,31,.25),0 0 40px rgba(255,90,31,.7)}
+.big{font-size:300px;line-height:1}
+.tbl{position:absolute;left:70px;right:70px;border-collapse:collapse;font-size:34px}
+.tbl td,.tbl th{padding:22px 20px;border-bottom:2px solid rgba(245,243,239,.12);text-align:left}
+.tbl th{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);font-weight:700}
+.tbl td.y{color:var(--o);font-weight:900}
+.bub{position:absolute;padding:28px 38px;border-radius:40px 40px 40px 10px;background:#fff;color:#111;font-weight:800;font-size:54px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bub small{display:block;font-size:22px;color:#888;font-weight:600;margin-top:6px;text-align:right}
+.kw{display:inline-block;border:8px solid var(--o);padding:.05em .25em .1em;color:var(--o)}
+.btn{display:inline-flex;align-items:center;gap:20px;background:var(--o);color:var(--k);font-weight:900;text-transform:uppercase;font-size:44px;padding:30px 56px;border-radius:100px}
+/* muñequitos */
+.toon{position:absolute;width:300px;height:360px}
+.toon .tb{position:absolute;left:0;top:0;width:300px;height:300px;border-radius:48% 48% 44% 44%;background:var(--c);box-shadow:inset -22px -26px 0 rgba(0,0,0,.13),0 30px 60px rgba(0,0,0,.45)}
+.toon .eye{position:absolute;top:92px;width:64px;height:76px;background:#fff;border-radius:50%}
+.toon .eye.l{left:68px}.toon .eye.r{right:68px}
+.toon .eye::after{content:'';position:absolute;left:var(--px,18px);top:var(--py,22px);width:30px;height:36px;background:#111;border-radius:50%}
+.toon .mouth{position:absolute;left:50%;top:188px;width:72px;height:var(--mh,26px);margin-left:-36px;background:#3a1010;border-radius:6px 6px 40px 40px}
+.toon .cheek{position:absolute;top:178px;width:42px;height:22px;border-radius:50%;background:rgba(255,110,140,.55)}
+.toon .cheek.l{left:38px}.toon .cheek.r{right:38px}
+.toon .leg{position:absolute;top:282px;width:46px;height:70px;border-radius:0 0 24px 24px;background:var(--c);filter:brightness(.8)}
+.toon .leg.l{left:80px}.toon .leg.r{right:80px}
+.toon .prop{position:absolute;font-size:110px;line-height:1}
+.toon.zz .eye{height:10px;top:125px}.toon.zz .eye::after{display:none}
+</style></head><body><div class="s" id="s1"><div class="top"><b>Alejandra<i>.</i></b><span>01 / 07</span></div><div class="a mono" style="left:70px;top:190px">// te lo explico fácil</div>
+  <div class="a h" style="left:70px;top:240px;font-size:150px">¿Catálogo</div>
+  <div class="a h" style="left:70px;top:410px;font-size:90px;color:var(--g)">o</div>
+  <div class="a h" style="left:70px;top:510px;font-size:125px;white-space:nowrap"><span class="hl">página web?</span></div>
+  <div class="a p" style="left:70px;top:720px">¿Cuál necesita <b>tu negocio</b>? 🤔<br>Desliza y sal de dudas 👉</div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s2"><div class="top"><b>Alejandra<i>.</i></b><span>02 / 07</span></div><div class="a mono" style="left:70px;top:190px">① opción 1</div>
+  <div class="a h" style="left:70px;top:250px;font-size:150px"><em>Catálogo</em></div>
+  <div class="a p" style="left:70px;top:440px;width:940px">Una tienda con <b>tus productos, fotos y precios</b> que compartes <em>por link</em> 🔗</div>
+  <div class="row" style="top:680px"><span>✆ WhatsApp</span><b>✓</b></div>
+  <div class="row" style="top:810px"><span>◎ Instagram</span><b>✓</b></div>
+  <div class="row" style="top:940px"><span>◔ Estados</span><b>✓</b></div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s3"><div class="top"><b>Alejandra<i>.</i></b><span>03 / 07</span></div><div class="a h" style="left:70px;top:200px;font-size:100px">Catálogo es<br><span class="hl">ideal si…</span></div>
+  <div class="a p" style="left:70px;top:470px;width:940px;line-height:1.6">
+   ✓ Ya tienes <b>clientes</b> que te escriben<br>
+   ✓ Vendes por <b>WhatsApp e Instagram</b><br>
+   ✓ Quieres dejar de mandar <b>fotos y precios</b> uno por uno<br>
+   ✓ Quieres empezar <b>rápido</b> 🚀</div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s4"><div class="top"><b>Alejandra<i>.</i></b><span>04 / 07</span></div><div class="a mono" style="left:70px;top:190px">② opción 2</div>
+  <div class="a h" style="left:70px;top:250px;font-size:140px"><em>Página web</em></div>
+  <div class="a p" style="left:70px;top:430px;width:940px">Todo lo del catálogo <b>+ te encuentran en Google</b> 🔍</div>
+  <div class="a" style="left:70px;top:620px;width:940px;height:480px;background:#f1f3f4;border-radius:30px">
+    <div class="a" style="left:40px;right:40px;top:40px;height:96px;border-radius:48px;background:#fff;display:flex;align-items:center;padding:0 34px;font-size:34px;color:#222">🔍 carteras en Valencia</div>
+    <div class="a" style="left:40px;right:40px;top:170px;padding:26px 30px;border-radius:22px;background:#fff;box-shadow:0 0 0 6px var(--o);font-family:Arial,sans-serif"><div style="color:#1a7f37;font-size:22px">tutienda.com</div><div style="color:#1a0dab;font-size:32px;margin:4px 0">Tu Tienda · Carteras al mayor y detal</div><div style="color:#555;font-size:22px">Catálogo, precios en $ y Bs, envíos…</div></div>
+    <div class="a" style="left:40px;right:40px;top:350px;padding:26px 30px;border-radius:22px;background:#fff;opacity:.5;font-family:Arial,sans-serif"><div style="color:#1a7f37;font-size:22px">otrositio.com</div><div style="color:#1a0dab;font-size:32px">Otra tienda…</div></div>
+  </div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s5"><div class="top"><b>Alejandra<i>.</i></b><span>05 / 07</span></div><div class="a h" style="left:70px;top:200px;font-size:100px">Página web es<br><span class="hl">ideal si…</span></div>
+  <div class="a p" style="left:70px;top:470px;width:940px;line-height:1.6">
+   ✓ Quieres que te encuentre <b>gente nueva</b><br>
+   ✓ Quieres verte más <b>profesional</b> ✨<br>
+   ✓ Tienes <b>local o marca</b> que crecer<br>
+   ✓ Quieres vender <b>24/7</b> 🌙</div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s6"><div class="top"><b>Alejandra<i>.</i></b><span>06 / 07</span></div><div class="a h" style="left:70px;top:190px;font-size:90px">Comparación</div>
+  <table class="tbl" style="top:330px"><tr><th></th><th>Catálogo</th><th>Página web</th></tr>
+   <tr><td>Se comparte por link</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Precios en $ y Bs</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Carrito → WhatsApp</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Almacén incluido</td><td class="y">✓</td><td class="y">✓</td></tr>
+   <tr><td>Aparece en Google</td><td>—</td><td class="y">✓</td></tr>
+   <tr><td>Más secciones y marca</td><td>—</td><td class="y">✓</td></tr></table>
+  <div class="a mono" style="left:70px;top:1130px">los dos traen tu almacén 📦</div><div class="bot"><span>catálogo vs página web</span><span class="sw">desliza →</span></div></div><div class="s" id="s7"><div class="top"><b>Alejandra<i>.</i></b><span>07 / 07</span></div>
+  <div class="a h" style="left:70px;top:300px;font-size:110px;white-space:nowrap">¿Ya sabes cuál?</div>
+  <div class="a h" style="left:70px;top:470px;font-size:110px">Escríbeme</div>
+  <div class="a h" style="left:62px;top:600px;font-size:150px"><span class="kw">CATÁLOGO</span></div>
+  <div class="a p" style="left:70px;top:860px">y te explico todo por WhatsApp 👇</div>
+  <div class="a" style="left:70px;top:960px"><span class="btn">Escríbeme →</span></div>
+  <div class="a mono" style="left:70px;top:1150px">promo diseño $50 · tú cubres hosting y dominio</div><div class="bot"><span>diseñadora web · valencia</span><span class="sw">guárdalo 🔖</span></div></div></body></html>
