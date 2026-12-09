@@ -1,0 +1,71 @@
+  <!-- ===== HOOK (0 – 2.95) ===== -->
+  <section class="scene" style="left:0;top:0">
+    <div class="abs mono" style="left:90px;top:300px;font-size:26px;color:var(--g)"><span class="m"><span class="mi" data-a="up" data-t=".1">// $ ↔ Bs 💱</span></span></div>
+    <div class="abs h fit" style="left:84px;top:350px;font-size:130px">
+      <div><span class="m"><span class="mi" data-a="up" data-t=".2">¿Cansada de</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t=".4">calcular los</span></span></div>
+      <div><span class="w" data-a="hl" data-t=".9" data-d=".6"><i class="wb" style="left:-14px;top:14%;bottom:-2%"></i><span class="wt"><em style="color:var(--k)">bolívares?</em></span></span></div>
+    </div>
+    <!--TOON t0 330 960 #4CD07D 1.4 .6 <span class="prop" style="left:250px;top:130px;font-size:100px">🧮</span>-->
+    <div class="abs mono" data-a="fade" data-t="1.8" style="left:0;right:0;top:1520px;text-align:center;font-size:34px;color:var(--g)">todos. los. días. 😮‍💨</div>
+  </section>
+
+  <!-- ===== TIENDA (2.95 – 8.75) ===== -->
+  <section class="scene" style="left:0;top:2300px">
+    <div class="dphone" data-a="pop" data-t="3.0" data-d=".6" style="left:280px;top:330px">
+      <img class="ly" id="L_usd" src="../shots/store_usd.jpg">
+      <img class="ly" id="L_bcv" src="../shots/store_bcv.jpg">
+      <div class="ring" id="R_price"></div><div class="ring" id="R_bcv"></div><div class="ring" id="R_price2"></div>
+      <div class="tap" id="T_demo">👆</div>
+    </div>
+  </section>
+
+  <!-- ===== SIN... (8.75 – 11.8) ===== -->
+  <section class="scene" style="left:1500px;top:2300px">
+    <div class="abs h fit" style="left:84px;top:380px;font-size:120px">
+      <div><span class="m"><span class="mi" data-a="up" data-t="8.9">Sin calculadora</span></span></div>
+      <div><span class="m"><span class="mi" data-a="up" data-t="9.7">sin errores</span></span></div>
+      <div><span class="w" data-a="hl" data-t="10.5" data-d=".6"><i class="wb" style="left:-14px;top:14%;bottom:-2%"></i><span class="wt"><em style="color:var(--k)">sin preguntarte</em></span></span></div>
+    </div>
+    <div class="abs" data-a="pop" data-t="9.1" style="left:90px;top:900px;font-size:140px">🧮<span style="color:var(--o)">✗</span></div>
+    <div class="abs" data-a="pop" data-t="9.9" style="left:400px;top:900px;font-size:140px">⚠️<span style="color:var(--o)">✗</span></div>
+    <div class="abs" data-a="pop" data-t="10.7" style="left:710px;top:900px;font-size:140px">💬<span style="color:var(--o)">✗</span></div>
+    <div class="abs" data-a="pop" data-t="11.1" style="left:0;right:0;top:1200px;text-align:center"><span class="chip" style="font-size:46px;padding:20px 36px">✨ se actualiza solito</span></div>
+  </section>
+<!--CTA 0 4600 11.8 "Escríbeme" "y te lo monto 👇"-->
+<!--SCREEN-->
+  <div class="step" id="ST" style="top:1620px;z-index:45"><span></span></div>
+<!--SCRIPT-->
+<script>
+const _K=496/430, _pw=(ph,x,y)=>[ph[0]+ph[2]+12+x*_K, ph[1]+ph[3]+12+y*_K];
+const DEMO=[0,2300,280,330], dP=(x,y)=>_pw(DEMO,x,y);
+window.V={
+ DUR:17,
+ CAM:[
+  [0,    540, 860, 1.45,-6, 8,'lin'],
+  [0.9,  540, 900, 1.0,  0, 0,'outExpo'],
+  [2.85, 540, 960, 1.06, 0, 0,'lin'],
+  [3.2,  540,3150, 1.0,  2, 0,'inOutExpo'],
+  [3.5,  540,3150, 1.0,  0, 0,'lin'],
+  [3.9,  ...dP(215,672),1.5,0,0,'inOutExpo'],
+  [5.6,  ...dP(215,672),1.55,0,0,'lin'],
+  [6.0,  ...dP(280,118),1.55,0,0,'inOutExpo'],
+  [7.0,  ...dP(280,118),1.6, 0,0,'lin'],
+  [7.4,  ...dP(215,672),1.5,0,0,'inOutExpo'],
+  [8.5,  ...dP(215,672),1.55,0,0,'lin'],
+  [9.0,  2040,3200,1.0,  3, 0,'inOutExpo'],
+  [11.7, 2040,3240,1.05, 0, 0,'lin'],
+  [12.05,540, 5500,1.0, -2, 0,'inOutExpo'],
+  [17,   540, 5540,1.06, 0, 0,'out3'],
+ ],
+ SHAKE:[[0.9,10],[3.2,8],[6.25,12],[9.0,8],[12.05,8]],
+ FLASH:[[3.2,.2],[6.25,.2],[9.0,.2],[12.05,.25]],
+ LAYERS:[['L_usd',3.0,6.3],['L_bcv',6.3,99]],
+ RINGS:[['R_price',26,622,385,100,4.0,5.8],['R_bcv',150,96,268,46,6.1,7.2],['R_price2',26,622,385,100,7.5,8.7]],
+ TAPS:{T_demo:[[6.2,350,118]]},
+ STEPS:{ST:[[[3.4,'$','Precios en dólares'],[6.3,'Bs','Un toque: tasa BCV']],8.7]},
+ TOONS:{t0:{ph:0,talk:[[0.3,2.7]],look:[24,10]}},
+ PULSE:[['cta',13.6]],
+ SCN:[[0,'00 / bolívares'],[2.95,'01 / tu catálogo'],[8.75,'02 / sin estrés'],[11.8,'03 / escríbeme']],
+};
+</script>
