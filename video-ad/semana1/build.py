@@ -3,7 +3,7 @@
 import sys
 name=sys.argv[1]
 src=open(f'src_{name}.html').read()
-import re
+import re,os
 from cta import cta
 def toon(i,x,y,c,sc='1',t='0',extra=''):
     return f'<div class="toon" id="{i}" data-a="pop" data-t="{t}" style="left:{float(x)/float(sc):.1f}px;top:{float(y)/float(sc):.1f}px;--c:{c};zoom:{sc}"><div class="leg l"></div><div class="leg r"></div><div class="tb"><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i><i class="cheek l"></i><i class="cheek r"></i>{extra}</div></div>'
@@ -20,7 +20,7 @@ html=f'''<!doctype html>
 {world}
 </div>
 {screen}
-{open('hud.html').read()}
+{open(os.environ.get('HUD','hud.html')).read()}
 </div>
 {script}
 <script src="engine.js"></script>
